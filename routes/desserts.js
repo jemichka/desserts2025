@@ -10,7 +10,7 @@ router.get("/:nick", async function(req, res, next) {
    var desserts = await Desserts.find({nick: req.params.nick});
    console.log(desserts)
    if(!desserts.length) return next(new Error("У нас нет такого дессерта("))
-       var puffer = desserts[0];
+       var dessert = desserts[0];
        res.render('dessert', {
            title: dessert.title,
            picture: dessert.avatar,
